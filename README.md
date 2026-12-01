@@ -1,8 +1,6 @@
-# deep-water
+# Persona 3 Reload Theme
 
-A Claude Code theme mod: an animated underwater backdrop with a cyan-to-royal-blue gradient,
-cel-shaded ripples funnelling down under the light, rising bubbles, and dialogue-box chat
-bubbles.
+A Claude Code theme mod.
 
 ## Install
 
