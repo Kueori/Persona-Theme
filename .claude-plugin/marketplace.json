@@ -1,0 +1,5 @@
+{
+  "name": "kueori-mods",
+  "owner": { "name": "Kueori" },
+  "plugins": [{ "name": "deep-water", "source": "./deep-water" }]
+}
