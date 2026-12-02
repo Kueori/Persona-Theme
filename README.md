@@ -7,7 +7,8 @@ A Claude Code theme mod.
 In Claude Code, run:
 
 ```
-/plugin install deep-water --marketplace Kueori/deep-water
+/plugin marketplace add Kueori/Persona-Theme
+/plugin install deep-water@kueori-mods
 ```
 
 ## Commands

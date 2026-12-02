@@ -22,7 +22,8 @@ const SLOPE_COLOR: string = '#f7fafa'
 const HIDDEN_FILLS = ['#0faff0', '#226f95']
 
 // Trace colours swapped for another, as { '#from': '#to' }.
-const RECOLORED_FILLS: Record<string, string> = {}
+// The darkest hair blue fades into the sea from the middle of the screen down (HAIR_SEA below).
+const RECOLORED_FILLS: Record<string, string> = { '#044aba': 'url(#hairsea)' }
 
 // How far the light rim is trimmed back, in drawing units after scaling to DRAWING_WIDTH.
 // Only the lightest colour touching the outside is trimmed; coloured parts keep their full size.
@@ -330,11 +331,22 @@ export function prepareCharacter(source: string): { svg: string } | { problem: s
 // stays off-screen while it sways. 1 shows the whole drawing; the white slope covers the top and left.
 const ZOOM = 1.035
 
+// The hair's darkest blue, kept down to the middle of the screen and then the sea's own colours
+// at each height below it, so the hair at the bottom melts into the water. It is laid out in the
+// drawing's units (DRAWING_WIDTH across, scaled to the scene and by ZOOM), so y2 is the scene's foot.
+const HAIR_SEA =
+  `<defs><linearGradient id="hairsea" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${Math.round(SCENE_H / ((SCENE_W / DRAWING_WIDTH) * ZOOM))}">` +
+  '<stop offset="0" stop-color="#044aba"/><stop offset="0.5" stop-color="#044aba"/>' +
+  '<stop offset="0.61" stop-color="#0033b9"/><stop offset="0.72" stop-color="#0023b5"/>' +
+  '<stop offset="0.83" stop-color="#0013b2"/><stop offset="1" stop-color="#0003ad"/>' +
+  '</linearGradient></defs>'
+
 // The character inside its sway: a slow rock from PIVOT and a drift on its own timer.
 export function figure(character: string): string {
   const turn = ROTATION === 0 ? '' : ` translate(0 ${SCENE_H}) rotate(${ROTATION})`
   const slope = SLOPE_COLOR === 'none' ? '' : `<path fill="${SLOPE_COLOR}" d="M-40-40H${SLOPE_TOP_X}L${SLOPE_BOTTOM_X} ${SCENE_H + 40}H-40Z"/>`
   return (
+    HAIR_SEA +
     slope +
     `<g class="drift"><g class="rock" style="transform-origin:${PIVOT}">` +
     `<g transform="scale(${ZOOM})${turn}">${character}</g></g></g>`
