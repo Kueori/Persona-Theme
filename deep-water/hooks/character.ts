@@ -28,6 +28,10 @@ const RECOLORED_FILLS: Record<string, string> = {}
 // Only the lightest colour touching the outside is trimmed; coloured parts keep their full size.
 const RIM_TRIM = 14
 
+// After the rim is trimmed, the edge pixels where it met a colour are half white and survive as a
+// thin light seam against the water. This shaves that one-pixel fringe off, in drawing units. 0 turns it off.
+const EDGE_CHOKE = 1.5
+
 // The drawing is rescaled to this width before its numbers are rounded to whole units.
 const DRAWING_WIDTH = 2000
 
@@ -306,7 +310,8 @@ export function prepareCharacter(source: string): { svg: string } | { problem: s
         `<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -${gain} -${gain} -${gain} 0 ${(gain * light - 0.1).toFixed(2)}" result="tint"/>` +
         `<feComposite in="tint" in2="SourceAlpha" operator="in" result="ink"/>` +
         `<feMerge result="keep"><feMergeNode in="inner"/><feMergeNode in="ink"/></feMerge>` +
-        `<feComposite in="SourceGraphic" in2="keep" operator="in"/></filter></defs><g filter="url(#dw-trim)">`
+        (EDGE_CHOKE > 0 ? `<feMorphology in="keep" operator="erode" radius="${EDGE_CHOKE}" result="clean"/>` : '') +
+        `<feComposite in="SourceGraphic" in2="${EDGE_CHOKE > 0 ? 'clean' : 'keep'}" operator="in"/></filter></defs><g filter="url(#dw-trim)">`
       : ''
   svg = svg.replace(open[0], tag + trim)
   if (trim !== '') {
