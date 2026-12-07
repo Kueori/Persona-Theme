@@ -40,6 +40,7 @@ export const SHOWCASE_LOOK: ThemeSetArgs = {
 }
 
 let showcase = false
+let surface = ''
 
 export const PROBLEMS = problems
 
@@ -91,12 +92,18 @@ async function applyLook($: EngineInterface): Promise<void> {
   }
 
   if (!set.isDrawn) {
-    $.ui.status(set.reason)
+    // A terminal never draws themes, so don't pin that in the status line there.
+    if (surface === 'terminal') {
+      $.ui.log(set.reason)
+    } else {
+      $.ui.status(set.reason)
+    }
   }
 }
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
+    surface = e.surface
     const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
 
     if (unpainted !== undefined) {
