@@ -92,7 +92,8 @@ async function applyLook($: EngineInterface): Promise<void> {
   }
 
   if (!set.isDrawn) {
-    // A terminal never draws themes, so don't pin that in the status line there.
+    // Until a desktop or mobile client attaches, a terminal session can't draw the theme,
+    // so log the reason instead of pinning it in the status line.
     if (surface === 'terminal') {
       $.ui.log(set.reason)
     } else {
